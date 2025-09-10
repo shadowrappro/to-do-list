@@ -1,5 +1,5 @@
 import { deleteTodo, editTodo } from "./crud.js";
-import { elCardTemplate, elTodosContainer } from "./html-elements.js";
+import { editButton, elAddButton, elCardTemplate, elTodosContainer } from "./html-elements.js";
 
 export function uiChangerTodos(todos) {
     elTodosContainer.innerHTML = "";
@@ -16,16 +16,6 @@ export function uiChangerTodos(todos) {
         elCompleted.innerText = element.isCompleted ? '✅' : '❌';
         elDeleteButton.id = element.id;
         elEditButton.id = element.id;
-
-        elTodosContainer.addEventListener("click", (evt) => {
-            if (evt.target.innerText === "Delete") {
-                deleteTodo(evt.target.id)
-            }
-
-            if (evt.target.innerText === "Edit") {
-                editTodo(evt.target.id)
-            }
-        })
 
         elTodosContainer.append(clone)
     });

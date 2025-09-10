@@ -1,5 +1,5 @@
-import { addTodo } from "./crud.js";
-import { elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription } from "./html-elements.js";
+import { addTodo, deleteTodo, editTodo } from "./crud.js";
+import { editButton, elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription, elTodosContainer } from "./html-elements.js";
 import { todos } from "./todos.js";
 import { uiChangerTodos } from "./ui-changer.js";
 
@@ -20,4 +20,16 @@ elAddButton.addEventListener("click",() => {
     elCheckboxCompleted.checked = false;
 
     addTodo(result);
+})
+
+elTodosContainer.addEventListener("click", (evt) => {
+    if (evt.target.innerText === "Delete") {
+        deleteTodo(evt.target.id)
+    }
+    
+    if (evt.target.innerText === "Edit") {
+        elAddButton.classList.add("hidden")
+        editButton.classList.remove("hidden")
+        editTodo(evt.target.id)
+    }
 })

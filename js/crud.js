@@ -1,4 +1,4 @@
-import { elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription } from "./html-elements.js";
+import { editButton, elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription } from "./html-elements.js";
 import { changeTodos, todos } from "./todos.js";
 
 // Get ToDo
@@ -27,32 +27,31 @@ export function addTodo(obj) {
 
 // Edit ToDo
 export function editTodo(id) {
-    const result = todos.find((element) => {
-        return element.id == id
-    })
+    const result = todos.find((element) => element.id == id);
 
     elInputTitle.value = result.title;
-    elTextAreaDescription.value = result.description
-    elCheckboxCompleted.checked = result.isCompleted
-    
-    elAddButton.innerText = "Tahrirlash";
-    elAddButton.classList.add("tahrirlash-tugmasi")
-    const tahrirButton = document.querySelector(".tahrirlash-tugmasi")
-    tahrirButton.addEventListener("click", () => {
-        const title = elInputTitle.value;
-        const description = elTextAreaDescription.value;
-        const isCompleted = elCheckboxCompleted.checked;
+    elTextAreaDescription.value = result.description;
+    elCheckboxCompleted.checked = result.isCompleted;
 
-        result.title = title;
-        result.description = description;
-        result.isCompleted = isCompleted
+    function handler() {
+        editPushTodo(result);
+        editButton.removeEventListener("click", handler);
+    }
 
-        elInputTitle.value = "";
-        elTextAreaDescription.value = "";
-        elCheckboxCompleted.checked = false;
-        elAddButton.innerText = "Tasdiqlash";
-        elAddButton.classList.remove("tahrirlash-tugmas")
+    editButton.addEventListener("click", handler);
+}
 
-        changeTodos(todos)
-    })
+export function editPushTodo(obj) {
+    obj.title = elInputTitle.value;
+    obj.description = elTextAreaDescription.value;
+    obj.isCompleted = elCheckboxCompleted.checked;
+
+    elInputTitle.value = "";
+    elTextAreaDescription.value = "";
+    elCheckboxCompleted.checked = false;
+
+    elAddButton.classList.remove("hidden");
+    editButton.classList.add("hidden");
+
+    changeTodos(todos);
 }
