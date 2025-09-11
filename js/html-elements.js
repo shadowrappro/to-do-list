@@ -5,6 +5,9 @@ const  elTextAreaDescription = document.getElementById("description")
 const elCheckboxCompleted = document.getElementById("completed")
 const elAddButton = document.getElementById("addButton")
 const editButton = document.getElementById("editButton")
+const darkButton = document.getElementById("darkButton")
+const body = document.querySelector("body");
+
 
 export {
     elCardTemplate,
@@ -14,4 +17,6 @@ export {
     elCheckboxCompleted,
     elAddButton,
     editButton,
+    darkButton,
+    body,
 }

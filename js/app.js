@@ -1,5 +1,5 @@
 import { addTodo, deleteTodo, editTodo } from "./crud.js";
-import { editButton, elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription, elTodosContainer } from "./html-elements.js";
+import { body, darkButton, editButton, elAddButton, elCheckboxCompleted, elInputTitle, elTextAreaDescription, elTodosContainer } from "./html-elements.js";
 import { todos } from "./todos.js";
 import { uiChangerTodos } from "./ui-changer.js";
 
@@ -33,3 +33,17 @@ elTodosContainer.addEventListener("click", (evt) => {
         editTodo(evt.target.id)
     }
 })
+
+darkButton.addEventListener("click", () => {
+    if (body.classList.contains("dark")) {
+        body.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+    } else {
+        body.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+    }
+});
+
+if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+}
